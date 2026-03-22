@@ -1,0 +1,94 @@
+<div>
+
+  <!-- Header -->
+  <div class="mb-4 pb-3 border-bottom">
+    <h5 class="fw-700 mb-1" style="color:var(--color-navy)">Signaler un problème</h5>
+    <p class="text-muted-custom mb-0" style="font-size:.82rem">Décrivez votre problème IT en détail pour une résolution rapide.</p>
+  </div>
+
+  <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+
+    <!-- Title -->
+    <div class="mb-3">
+      <label class="form-label fw-700 text-uppercase" style="font-size:.72rem;color:var(--color-navy);letter-spacing:.05em">
+        Titre du problème <span class="text-danger">*</span>
+      </label>
+      <input type="text" formControlName="titre"
+             placeholder="Ex: Impossible d'accéder au réseau"
+             class="form-control"
+             [class.is-invalid]="isFieldInvalid('titre')">
+      <div class="invalid-feedback">Le titre est obligatoire</div>
+    </div>
+
+    <!-- Row: Catégorie / Type de Panne / Priorité -->
+    <div class="row g-2 mb-3">
+      <div class="col-12 col-sm-4">
+        <label class="form-label fw-700 text-uppercase" style="font-size:.72rem;color:var(--color-navy);letter-spacing:.05em">
+          Catégorie <span class="text-danger">*</span>
+        </label>
+        <select formControlName="categorie_id" class="form-select" [class.is-invalid]="isFieldInvalid('categorie_id')">
+          <option value="">Choisir une catégorie</option>
+          <option value="1">Support Microsoft</option>
+          <option value="2">Accès</option>
+          <option value="3">Réseau</option>
+          <option value="4">Logiciel</option>
+          <option value="5">Matériel</option>
+          <option value="6">Autre</option>
+        </select>
+        <div class="invalid-feedback">La catégorie est obligatoire</div>
+      </div>
+
+      <div class="col-12 col-sm-4">
+        <label class="form-label fw-700 text-uppercase" style="font-size:.72rem;color:var(--color-navy);letter-spacing:.05em">
+          Type de Panne
+        </label>
+        <select formControlName="type_panne" class="form-select">
+          <option value="">Choisir un type</option>
+          <option *ngFor="let type of getIssueTypes(ticketForm.get('categorie_id')?.value || '')" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-sm-4">
+        <label class="form-label fw-700 text-uppercase" style="font-size:.72rem;color:var(--color-navy);letter-spacing:.05em">
+          Priorité
+        </label>
+        <select formControlName="priorite" class="form-select">
+          <option value="Basse">Basse</option>
+          <option value="Moyenne">Moyenne</option>
+          <option value="Haute">Haute</option>
+          <option value="Critique">Critique</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label fw-700 text-uppercase" style="font-size:.72rem;color:var(--color-navy);letter-spacing:.05em">
+        Description <span class="text-danger">*</span>
+      </label>
+      <textarea formControlName="description"
+                placeholder="Décrivez votre problème : quand ça a commencé, ce que vous essayiez de faire, les messages d'erreur..."
+                rows="6"
+                class="form-control"
+                [class.is-invalid]="isFieldInvalid('description')"></textarea>
+      <div class="invalid-feedback">La description est obligatoire</div>
+    </div>
+
+    <!-- Messages -->
+    @if (successMessage) {
+      <div class="alert alert-success fw-700 mb-3">{{ successMessage }}</div>
+    }
+    @if (errorMessage) {
+      <div class="alert alert-warning fw-700 mb-3">{{ errorMessage }}</div>
+    }
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="ticketForm.invalid || isLoading"
+            class="btn w-100 fw-700 text-white py-2"
+            style="background:var(--color-teal)">
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      {{ isLoading ? 'Envoi en cours...' : 'Soumettre le ticket' }}
+    </button>
+
+  </form>
+</div>

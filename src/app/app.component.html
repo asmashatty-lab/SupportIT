@@ -1,0 +1,19 @@
+<div class="app-container">
+  @if (isLoggedIn) {
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="assets/logomea.jpeg" alt="ALIGHT MEA Logo" class="logo">
+        <span>Tickets IT</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a (click)="navigateTo('/dashboard')">Dashboard</a></li>
+        <li><a (click)="navigateTo('/tickets')">Tickets</a></li>
+        <li><a (click)="logout()">Déconnexion</a></li>
+      </ul>
+    </nav>
+  }
+  
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

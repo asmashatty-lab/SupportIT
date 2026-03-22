@@ -1,0 +1,60 @@
+﻿<div class="py-4" style="background:var(--color-bg);min-height:100vh">
+  <div class="container-xl">
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <img src="../assets/styleticket.png" alt="" style="width:32px;height:32px">
+      <h4 class="fw-800 mb-0" style="color:var(--color-navy)">Liste des Tickets</h4>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-body p-3">
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm"
+                 (ngModelChange)="filterTickets()" class="form-control flex-fill">
+          <select [(ngModel)]="selectedStatus" (ngModelChange)="filterTickets()"
+                  class="form-select" style="max-width:200px">
+            <option value="">Tous les statuts</option>
+            <option value="Nouveau">Nouveau</option>
+            <option value="AssignÃ©">AssignÃ©</option>
+            <option value="En cours">En cours</option>
+            <option value="RÃ©solu">RÃ©solu</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    @if (tickets.length > 0) {
+      <div class="card">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>CatÃ©gorie</th>
+                <th>PrioritÃ©</th>
+                <th>Statut</th>
+                <th>CrÃ©Ã©</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (ticket of filteredTickets; track ticket.id) {
+                <tr>
+                  <td class="fw-700" style="color:var(--color-navy)">{{ ticket.title }}</td>
+                  <td style="color:var(--color-muted)">{{ ticket.category }}</td>
+                  <td><span [ngClass]="getPriorityBadgeClass(ticket.priority)">{{ ticket.priority }}</span></td>
+                  <td><span [ngClass]="getStatusBadgeClass(ticket.status)">{{ ticket.status }}</span></td>
+                  <td style="color:var(--color-muted);white-space:nowrap">{{ formatDate(ticket.createdAt) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-5">
+        <p class="fw-700 mb-0" style="color:var(--color-navy)">Aucun ticket trouvÃ©</p>
+      </div>
+    }
+
+  </div>
+</div>

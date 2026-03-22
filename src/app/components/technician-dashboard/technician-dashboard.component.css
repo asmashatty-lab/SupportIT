@@ -1,0 +1,54 @@
+/* Professional Navy + White Technician Dashboard */
+
+:host {
+  display: block;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card styling */
+.card {
+  background: #ffffff;
+  border: 1px solid #e8ecf1;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(15, 31, 60, 0.1);
+  transition: all 200ms ease;
+}
+
+.card:hover {
+  border-color: #2a4070;
+  box-shadow: 0 4px 16px rgba(15, 31, 60, 0.15);
+}
+
+/* Button overrides */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: all 200ms ease;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #1a2f52;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #0f1f3c;
+  box-shadow: 0 2px 8px rgba(15, 31, 60, 0.15);
+}
+

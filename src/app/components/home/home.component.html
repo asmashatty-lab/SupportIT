@@ -1,0 +1,253 @@
+<!-- Navbar -->
+<nav class="navbar app-navbar sticky-top px-3 px-lg-4">
+  <div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" routerLink="/">
+      <div class="logo-img d-flex align-items-center justify-content-center overflow-hidden">
+        <img src="assets/logomea.jpeg" alt="Alight MEA" style="width:100%;height:100%;object-fit:contain">
+      </div>
+      <div>
+        <div class="navbar-brand-text">SUPPORT IT</div>
+        <div class="navbar-brand-sub">Alight MEA</div>
+      </div>
+    </a>
+    <div class="d-none d-md-flex align-items-center gap-4">
+      <a href="#fonctionnalites" class="nav-link">Fonctionnalités</a>
+      <a href="#acteurs" class="nav-link">Acteurs</a>
+      <a href="#statistiques" class="nav-link">Statistiques</a>
+    </div>
+    <button (click)="navigateToLogin()" class="btn btn-primary btn-sm px-3">Se connecter</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-pro py-5" style="background:linear-gradient(120deg,#2563eb 0%,#1e293b 100%)">
+  <div class="container-xl py-4">
+    <div class="row align-items-center g-5">
+      <!-- Left content -->
+      <div class="col-lg-6">
+        <div class="d-inline-flex align-items-center gap-2 mb-3 px-3 py-1 rounded-pill shadow-sm"
+             style="background:rgba(255,255,255,0.12);border:1.5px solid #fff">
+          <svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+          <span class="fw-700 text-white" style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase">Solution d’Entreprise</span>
+        </div>
+        <h1 class="fw-800 mb-3" style="font-size:clamp(2.3rem,5vw,3.2rem);color:#fff;letter-spacing:-.025em;line-height:1.1;text-shadow:0 2px 12px rgba(30,41,59,.12)">
+          Support IT<br>
+          <span style="color:#93c5fd">Gestion Moderne</span>
+        </h1>
+        <p class="mb-4" style="color:#e0e7ef;font-size:1.13rem;line-height:1.7;max-width:520px">
+          Optimisez votre support informatique avec une plateforme intuitive, automatisée et collaborative pour la gestion des tickets et la satisfaction de vos équipes.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <button (click)="navigateToDashboard()" class="btn btn-primary px-5 py-2 fw-700 shadow-sm" style="font-size:1.08rem;letter-spacing:.03em">
+            <svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" style="margin-right:7px;vertical-align:-3px" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Créer un ticket
+          </button>
+          <button (click)="navigateToLogin()" class="btn btn-outline-light px-5 py-2 fw-700 shadow-sm" style="font-size:1.08rem;letter-spacing:.03em">
+            <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2" style="margin-right:7px;vertical-align:-3px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            En savoir plus
+          </button>
+        </div>
+      </div>
+      <!-- Right illustration or stats -->
+      <div class="col-lg-6 d-flex align-items-center justify-content-center">
+        <div class="hero-visual text-center">
+          <img src="assets/hero-support.svg" alt="Support IT Illustration" style="max-width:340px;width:100%;filter:drop-shadow(0 6px 32px #1e293b33);border-radius:1.2rem;">
+          <div class="row g-3 mt-4">
+            <div class="col-6">
+              <div class="stat-card bg-white shadow-sm">
+                <div class="stat-number text-primary">{{ statsLoaded ? stats.total : '—' }}</div>
+                <div class="stat-label">Tickets</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-card bg-white shadow-sm">
+                <div class="stat-number text-orange">{{ statsLoaded ? (stats.resolutionRate | number:'1.0-0') + '%' : '—' }}</div>
+                <div class="stat-label">Résolus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fonctionnalités -->
+<section id="fonctionnalites" class="py-5">
+  <div class="container-xl">
+    <div class="row g-4">
+  <div class="col-md-4">
+        <div class="card h-100 p-4">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 bg-teal-subtle" style="width:44px;height:44px">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--color-teal)" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 7.414V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h5 class="fw-700 mb-2" style="color:var(--color-navy)">Création rapide</h5>
+          <p class="text-muted-custom mb-0" style="font-size:.9rem;line-height:1.6">Créez et catégorisez vos tickets en quelques secondes avec des formulaires intuitifs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 p-4">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 bg-orange-subtle" style="width:44px;height:44px">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="var(--color-orange)" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h5 class="fw-700 mb-2" style="color:var(--color-navy)">Suivi en temps réel</h5>
+          <p class="text-muted-custom mb-0" style="font-size:.9rem;line-height:1.6">Suivez le statut de vos tickets avec des mises à jour instantanées et un historique détaillé.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 p-4">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3" style="width:44px;height:44px;background:#fef9c3">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#854d0e" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h5 class="fw-700 mb-2" style="color:var(--color-navy)">Assignation intelligente</h5>
+          <p class="text-muted-custom mb-0" style="font-size:.9rem;line-height:1.6">Le routage intelligent assigne automatiquement chaque ticket au technicien le plus adapté.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Acteurs -->
+<section id="acteurs" class="py-5" style="background:#f8fafc;border-top:1px solid var(--color-border)">
+  <div class="container-xl py-3">
+    <div class="text-center mb-5">
+      <span class="fw-700 text-orange" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.07em">Acteurs</span>
+      <h2 class="fw-800 mt-2 mb-4" style="color:var(--color-navy);font-size:1.9rem;letter-spacing:-.02em">Qui utilise cette plateforme ?</h2>
+      <p class="mx-auto" style="color:var(--color-muted);font-size:1rem;line-height:1.9;max-width:700px">
+        La plateforme SUPPORT IT réunit trois profils complémentaires : les
+        <strong style="color:var(--color-teal)">employés</strong>, qui signalent leurs incidents informatiques
+        et suivent l'avancement de leurs demandes en temps réel ; les
+        <strong style="color:var(--color-orange)">techniciens</strong>, experts IT chargés de diagnostiquer,
+        traiter et résoudre chaque ticket dans les meilleurs délais ; et les
+        <strong style="color:var(--color-navy)">administrateurs</strong>, qui supervisent l'ensemble du système,
+        gèrent les équipes, analysent les statistiques et garantissent la qualité du service rendu.
+      </p>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Employé -->
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center border-0" style="background:#f0fdfa">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+               style="width:64px;height:64px;background:var(--color-teal)">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <h5 class="fw-700 mb-2" style="color:var(--color-navy)">Employé</h5>
+          <p class="text-muted-custom mb-4" style="font-size:.88rem;line-height:1.6">
+            Signale ses incidents informatiques, suit l'avancement de ses tickets en temps réel et évalue la qualité du support reçu via un système de feedback.
+          </p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <span class="badge rounded-pill fw-600" style="background:#ccfbf1;color:var(--color-teal);font-size:.72rem">Créer tickets</span>
+            <span class="badge rounded-pill fw-600" style="background:#ccfbf1;color:var(--color-teal);font-size:.72rem">Suivi temps réel</span>
+            <span class="badge rounded-pill fw-600" style="background:#ccfbf1;color:var(--color-teal);font-size:.72rem">Feedback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technicien -->
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center border-0" style="background:#fff7ed">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+               style="width:64px;height:64px;background:var(--color-orange)">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h5 class="fw-700 mb-2" style="color:var(--color-navy)">Technicien</h5>
+          <p class="text-muted-custom mb-4" style="font-size:.88rem;line-height:1.6">
+            Reçoit les tickets qui lui sont assignés automatiquement, les diagnostique, les traite et peut escalader les cas complexes vers un niveau supérieur.
+          </p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <span class="badge rounded-pill fw-600" style="background:#fed7aa;color:var(--color-orange);font-size:.72rem">Traiter tickets</span>
+            <span class="badge rounded-pill fw-600" style="background:#fed7aa;color:var(--color-orange);font-size:.72rem">Escalade</span>
+            <span class="badge rounded-pill fw-600" style="background:#fed7aa;color:var(--color-orange);font-size:.72rem">Notifications email</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Administrateur -->
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center border-0" style="background:#f1f5f9">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+               style="width:64px;height:64px;background:var(--color-navy)">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h5 class="fw-700 mb-2" style="color:var(--color-navy)">Administrateur</h5>
+          <p class="text-muted-custom mb-4" style="font-size:.88rem;line-height:1.6">
+            Supervise l'ensemble de la plateforme, gère les utilisateurs et techniciens, consulte les statistiques de performance, les logs confidentiels et la satisfaction client.
+          </p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <span class="badge rounded-pill fw-600" style="background:#e2e8f0;color:var(--color-navy);font-size:.72rem">Tableau de bord</span>
+            <span class="badge rounded-pill fw-600" style="background:#e2e8f0;color:var(--color-navy);font-size:.72rem">Statistiques</span>
+            <span class="badge rounded-pill fw-600" style="background:#e2e8f0;color:var(--color-navy);font-size:.72rem">Logs & Satisfaction</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Statistiques -->
+<section id="statistiques" class="py-5" style="background:#fff;border-top:1px solid var(--color-border)">
+  <div class="container-xl py-3">
+    <div class="text-center mb-5">
+      <h2 class="fw-800 mb-2" style="color:var(--color-navy);font-size:1.9rem;letter-spacing:-.02em">Performance du système</h2>
+      <p class="text-muted-custom">Des métriques qui reflètent notre engagement envers l'excellence</p>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number text-teal">{{ statsLoaded ? (stats.resolutionRate | number:'1.0-0') + '%' : '—' }}</div>
+          <div class="stat-label">Tickets résolus</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number text-orange">{{ statsLoaded ? stats.avgResponseTime + 'h' : '—' }}</div>
+          <div class="stat-label">Temps de réponse</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number" style="color:#f59e0b">{{ statsLoaded ? stats.technicians : '—' }}</div>
+          <div class="stat-label">Membres équipe</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-number" style="color:#22c55e">24/7</div>
+          <div class="stat-label">Support disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-navy text-white">
+  <div class="container-xl py-3 text-center">
+    <h2 class="fw-800 mb-3" style="font-size:1.9rem;letter-spacing:-.02em">Prêt à optimiser votre support IT ?</h2>
+    <p class="mb-4" style="color:#94a3b8;font-size:1.05rem">Rejoignez notre plateforme et profitez d'une gestion efficace des tickets.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <button (click)="navigateToDashboard()" class="btn btn-primary px-4 py-2 fw-700">Commencer maintenant</button>
+      <button (click)="navigateToLogin()" class="btn btn-outline-light px-4 py-2 fw-700">Se connecter</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 text-center bg-navy" style="border-top:1px solid rgba(255,255,255,.08)">
+  <p class="mb-0" style="color:#64748b;font-size:.82rem">&copy; 2026 ALIGHT MEA — Système de gestion IT</p>
+</footer>
