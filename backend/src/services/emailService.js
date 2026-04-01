@@ -20,7 +20,7 @@ const sendAssignmentEmail = async (ticketData, technicianEmail, technicianName) 
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: technicianEmail,
-    subject: `🎫 Ticket Assigné: ${ticketData.title}`,
+    subject: `Ticket Assigné: ${ticketData.title}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #2563eb;">Ticket Assigné à Vous</h2>

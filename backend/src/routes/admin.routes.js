@@ -8,7 +8,7 @@ const { authMiddleware, roleMiddleware } = require('../middleware/auth');
 router.use(authMiddleware);
 router.use(roleMiddleware(['admin']));
 
-// GET /api/admin/specialites (async/await version)
+// GET /api/admin/specialites
 router.get('/specialites', async (req, res) => {
   const sql = 'SELECT id, nom, description FROM categories ORDER BY nom';
   try {
@@ -20,7 +20,6 @@ router.get('/specialites', async (req, res) => {
 });
 
 // GET /api/admin/dashboard/stats
-// GET /api/admin/dashboard/stats (async/await version)
 router.get('/dashboard/stats', async (req, res) => {
   const queries = [
     'SELECT COUNT(*) as total FROM tickets',
@@ -42,8 +41,7 @@ router.get('/dashboard/stats', async (req, res) => {
   }
 });
 
-// GET /api/admin/tickets
-// GET /api/admin/tickets (async/await version)
+// GET /api/admin/tickets 
 router.get('/tickets', async (req, res) => {
   const sql = `
     SELECT t.*, c.nom as categorie_nom,
@@ -121,7 +119,7 @@ router.put('/tickets/:ticketId/assign', async (req, res) => {
 });
 
 // GET /api/admin/departements
-// GET /api/admin/departements (async/await version)
+
 router.get('/departements', async (req, res) => {
   try {
     const [results] = await db.query('SELECT id, nom, description FROM departements ORDER BY nom');
@@ -132,7 +130,7 @@ router.get('/departements', async (req, res) => {
 });
 
 // GET /api/admin/technicians
-// GET /api/admin/technicians (async/await version)
+
 router.get('/technicians', async (req, res) => {
   const sql = `
     SELECT e.id, e.prenom, e.nom, e.email, e.compte_actif, e.specialite_id
@@ -147,8 +145,7 @@ router.get('/technicians', async (req, res) => {
   }
 });
 
-// GET /api/admin/technicians/for-category/:category
-// Trouve les techniciens dont le département correspond à la catégorie du ticket
+
 // GET /api/admin/technicians/for-category/:categoryId (async/await version)
 router.get('/technicians/for-category/:categoryId', async (req, res) => {
   const { categoryId } = req.params;
@@ -242,7 +239,7 @@ router.delete('/technicians/:technicianId', async (req, res) => {
 
 
 // GET /api/admin/technicians/by-category
-// GET /api/admin/technicians/by-category (async/await version)
+
 router.get('/technicians/by-category', async (req, res) => {
   const sql = `
     SELECT c.nom as categorie,

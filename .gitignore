@@ -1,7 +1,33 @@
+# Node
 node_modules/
-dist/
-.angular/
 .env
-*.log
-.DS_Store
+npm-debug.log
+dist/
+build/
+
+# VS Code
 .vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Angular
+frontend/dist/
+frontend/node_modules/
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/uploads/
+
+# Misc
+*.sqlite
+*.bak
+*.tmp
+.idea/
+*.swp
+*.swo
